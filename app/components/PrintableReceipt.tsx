@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { BRAND_EN, BRAND_ADDRESS, BRAND_PHONE_DISPLAY, BRAND_EMAIL, DEFAULT_INVOICE_TERMS } from "@/lib/brand";
+import { BRAND_EN, BRAND_ADDRESS, BRAND_PHONE_DISPLAY, BRAND_EMAIL, BRAND_LOGO, DEFAULT_INVOICE_TERMS } from "@/lib/brand";
 import { formatINR } from "@/lib/money";
 import { getOrderTotals, numberToWords } from "@/lib/orderTotals";
 import { buildPaymentRows, paymentModeLabel, upiViaOf } from "@/lib/paymentRows";
@@ -370,9 +370,17 @@ export default function PrintableReceipt({ order, paper, size }: PrintableReceip
         }
       `}</style>
 
-      {/* Header */}
+      {/* Header (sheet invoices carry the shop logo; thermal receipts stay text-only) */}
       <div className="flex flex-col sm:flex-row justify-between items-start gap-4 border-b border-zinc-200 pb-5">
-        <div>
+        <div className="flex items-start gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={BRAND_LOGO}
+            alt={`${BRAND_EN} logo`}
+            className="h-20 w-20 shrink-0 rounded-lg object-contain"
+            suppressHydrationWarning
+          />
+          <div>
           <h1 className="text-xl font-black tracking-tight text-zinc-900 uppercase">
             {BRAND_EN}
           </h1>
@@ -388,6 +396,7 @@ export default function PrintableReceipt({ order, paper, size }: PrintableReceip
               Place of Supply: Tamil Nadu (33)
             </p>
           )}
+          </div>
         </div>
         <div className="sm:text-right shrink-0">
           <span
