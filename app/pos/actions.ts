@@ -376,6 +376,10 @@ export async function setAdvanceOrderStatus(id: string, status: AdvanceOrderStat
   return await dbStore.updateAdvanceOrderStatus(id, status);
 }
 
+export async function setAdvanceDeliveryDate(id: string, date: string): Promise<void> {
+  return await dbStore.updateAdvanceDeliveryDate(id, date);
+}
+
 export async function cancelAdvanceOrder(id: string): Promise<void> {
   return await dbStore.cancelAdvanceOrder(id);
 }

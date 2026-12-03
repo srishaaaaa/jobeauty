@@ -2472,6 +2472,21 @@ export const dbStore = {
     }
   },
 
+  /** Changes an advance order's expected delivery date (YYYY-MM-DD). */
+  async updateAdvanceDeliveryDate(id: string, date: string): Promise<void> {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Invalid delivery date');
+    if (isSupabaseConfigured) {
+      let q = supabase
+        .from('advance_orders')
+        .update({ expected_delivery_date: date, updated_at: new Date().toISOString() });
+      q = isUuid(id) ? q.or(`id.eq.${id},deposit_id.eq.${id}`) : q.eq('deposit_id', id);
+      const { error } = await q;
+      if (error) throw new Error(error.message);
+      return;
+    }
+    await sql`UPDATE advance_orders SET delivery_date = ${date} WHERE id = ${id}`;
+  },
+
   async cancelAdvanceOrder(id: string): Promise<void> {
     if (isSupabaseConfigured) {
       try {
