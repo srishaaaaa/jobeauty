@@ -6386,13 +6386,13 @@ export default function POSBilling() {
           <div className="flex-1 flex flex-col max-w-[1400px] mx-auto w-full pb-8 pr-2 animate-in fade-in duration-300">
             {/* Header */}
             <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4 mb-6">
-              <div>
-                <h2 className="text-[30px] font-black text-black tracking-tight leading-none">Advance Orders</h2>
+              <div className="shrink-0">
+                <h2 className="text-[28px] font-black text-black tracking-tight leading-none whitespace-nowrap">Advance Orders</h2>
                 <p className="text-xs text-black font-semibold mt-2">Manage deposits and collect balances</p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 w-full xl:w-auto">
-                <div className="flex flex-wrap items-center bg-white border border-black/10 rounded-xl p-1 gap-1 shadow-sm max-w-full">
+              <div className="flex flex-wrap xl:flex-nowrap items-center gap-2.5 w-full xl:w-auto">
+                <div className="flex flex-wrap items-center bg-white border border-black/10 rounded-xl p-1 gap-0.5 shadow-sm max-w-full">
                   <span className="text-[9px] font-black text-black uppercase tracking-wider px-2">Period:</span>
                   {(["all", "today", "week", "month", "year"] as const).map((p) => {
                     const label = p === "all" ? "All Time" : p === "today" ? "Today" : p === "week" ? "This Week" : p === "month" ? "This Month" : "This Year";
@@ -6405,7 +6405,7 @@ export default function POSBilling() {
                           setAdvStartDate("");
                           setAdvEndDate("");
                         }}
-                        className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer ${
+                        className={`px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wide whitespace-nowrap transition-all cursor-pointer ${
                           isActive ? "bg-[#8B6914] text-white shadow-sm" : "text-black hover:bg-[#8B6914]/10"
                         }`}
                       >
@@ -6415,7 +6415,7 @@ export default function POSBilling() {
                   })}
                 </div>
 
-                <div className="flex flex-wrap items-center border rounded-xl px-3 py-2 gap-3 shadow-sm bg-white border-black/10 min-w-0">
+                <div className="flex flex-wrap xl:flex-nowrap items-center border rounded-xl px-3 py-2 gap-3 shadow-sm bg-white border-black/10 min-w-0">
                   <label className="flex items-center gap-1.5">
                     <span className="text-[9px] font-black uppercase tracking-wider text-black">From:</span>
                     <input
@@ -6443,9 +6443,14 @@ export default function POSBilling() {
                 </div>
 
                 <button
-                  onClick={() => exportAdvanceCsv(filtered)}
-                  disabled={filtered.length === 0}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#8B6914] text-[#8B6914] bg-white text-xs font-black uppercase tracking-wider transition-colors cursor-pointer hover:bg-[#8B6914] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#8B6914]"
+                  onClick={() => {
+                    if (filtered.length === 0) {
+                      toast.error("No advance orders to export for the current filters.");
+                      return;
+                    }
+                    exportAdvanceCsv(filtered);
+                  }}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#8B6914] text-[#8B6914] bg-white text-xs font-black uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors cursor-pointer hover:bg-[#8B6914] hover:text-white"
                 >
                   <Download className="w-4 h-4" />
                   Export CSV
@@ -6460,7 +6465,7 @@ export default function POSBilling() {
                 { label: "Ready For Collection", value: String(readyCount), icon: <Package className="w-5 h-5 text-[#2563EB]" />, box: "bg-[#DBEAFE]" },
                 { label: "Completed Deposits", value: String(completedCount), icon: <Check className="w-5 h-5 text-[#16A34A]" />, box: "bg-[#DCFCE7]" },
               ].map((card) => (
-                <div key={card.label} className="bg-white border border-black/5 rounded-2xl p-5 shadow-sm flex justify-between items-center">
+                <div key={card.label} className="bg-white border border-black/5 rounded-2xl px-4 py-4 shadow-sm flex justify-between items-center">
                   <div>
                     <p className="text-[11px] font-black uppercase tracking-wider" style={{ color: GOLD }}>{card.label}</p>
                     <p className="text-2xl font-black text-black mt-1">{card.value}</p>
@@ -6558,7 +6563,7 @@ export default function POSBilling() {
                           disabled={isLocked}
                           onChange={(e) => changeAdvanceDeliveryDate(a, e.target.value)}
                           title={isLocked ? "Delivery date is locked for completed or cancelled orders" : "Change delivery date"}
-                          className="w-full max-w-[140px] bg-white border border-black/15 rounded-lg px-2.5 py-1.5 text-xs font-bold text-black focus:outline-none focus:border-[#8B6914] focus:ring-2 focus:ring-[#8B6914]/20 cursor-pointer disabled:cursor-not-allowed disabled:bg-[#FAFAFA]"
+                          className="w-full max-w-[140px] bg-white border border-black/15 rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#8B6914] focus:outline-none focus:border-[#8B6914] focus:ring-2 focus:ring-[#8B6914]/20 cursor-pointer disabled:cursor-not-allowed disabled:bg-[#FAFAFA]"
                         />
                       </div>
 
