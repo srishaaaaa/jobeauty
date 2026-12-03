@@ -1,5 +1,5 @@
 -- ============================================================================
--- HM BOUTIQUE - COMPLETE DATABASE SETUP FOR A NEW SUPABASE PROJECT
+-- JO'S MAKEOVER AND STUDIO - COMPLETE DATABASE SETUP FOR A NEW SUPABASE PROJECT
 --
 -- How to use
 --   1. Supabase dashboard -> SQL Editor -> New query
@@ -502,14 +502,14 @@ INSERT INTO public.store_settings
   (id, name, owner_name, business_type, phone, shop_contact, email, address, instagram_id, logo_url, card_color)
 VALUES
   (1,
-   'Mr.Black men''s wear',
-   'Hariharan M',
-   'Men''s Wear',
-   '63812 67329',
-   '63812 67329',
-   'mrblackmenswear09@gmail.com',
-   '4/2 NGGO Colony main road, Asokapuram, Coimbatore 22',
-   'mr.blackmenswear',
+   'Jo''s Makeover and Studio',
+   'M.Nagajothi',
+   'Makeover & Studio',
+   '63826 84559',
+   '97847 14487',
+   'josmakeoverstudio@gmail.com',
+   'Opp. ZKM Higher Secondary School, Near State Bank, Upstairs of Masha Pet Shop, Bodinayakanur, Theni - 625513',
+   'josmakeoverstudio',
    '/logo.png',
    '#0B0B0B')
 ON CONFLICT (id) DO NOTHING;
@@ -522,7 +522,7 @@ INSERT INTO public.expense_categories (name) VALUES
   ('Transport'), ('Marketing'), ('Repairs & Maintenance'), ('Taxes & Fees'), ('Miscellaneous')
 ON CONFLICT (name) DO NOTHING;
 
--- G4. Product catalogue: add Mr.Black men's wear products from the app (Inventory).
+-- G4. Product catalogue: add Jo's Makeover and Studio products from the app (Inventory).
 
 -- Done. Quick check:  SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY 1;
 
