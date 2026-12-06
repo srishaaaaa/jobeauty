@@ -70,9 +70,7 @@ import {
   Bell,
   BarChart3,
   CheckCircle2,
-  Ruler,
   UserCheck,
-  ClipboardList,
 } from "lucide-react";
 import {
   verifyPasscode,
@@ -112,9 +110,6 @@ import StockAdjustmentModal from "@/app/components/StockAdjustmentModal";
 import StockMovements from "@/app/components/StockMovements";
 import Birthdays from "@/app/components/Birthdays";
 import Attendance from "@/app/components/Attendance";
-import WorkAllocation from "@/app/components/WorkAllocation";
-import Measurements from "@/app/components/Measurements";
-import OverdueTaskAlarmModal from "@/app/components/OverdueTaskAlarmModal";
 import UpiPaymentPanel from "@/app/components/UpiPaymentPanel";
 import type { UpiVia } from "@/lib/upi";
 import { CreateBarcodeModal } from "@/app/components/barcode/CreateBarcodeModal";
@@ -498,7 +493,7 @@ export default function POSBilling() {
 
   const [activeCategory, setActiveCategory] = useState<string>("ALL");
   const [activeTab, setActiveTab] = useState<
-    "billing" | "orders" | "analytics" | "inventory" | "expenses" | "advance" | "attendance" | "work_allocation" | "coupons" | "birthdays" | "outstanding_credits" | "store_settings" | "measurements"
+    "billing" | "orders" | "analytics" | "inventory" | "expenses" | "advance" | "attendance" | "coupons" | "birthdays" | "outstanding_credits" | "store_settings"
   >("billing");
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const [adjustProduct, setAdjustProduct] = useState<CatalogItem | null>(null);
@@ -4479,22 +4474,6 @@ export default function POSBilling() {
               <History className="w-5 h-5 shrink-0" />
               Order History
             </button>
-            <button
-              onClick={() => {
-                setActiveTab("measurements");
-                setCompletedBillData(null);
-                if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
-                window.scrollTo({ top: 0, behavior: "instant" });
-              }}
-              className={`w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer ${
-                activeTab === "measurements"
-                  ? "bg-white text-[#8A6A1E] shadow-md"
-                  : "text-white/90 hover:bg-white/20 hover:text-white"
-              }`}
-            >
-              <Ruler className="w-5 h-5 shrink-0" />
-              Measurements
-            </button>
             {role === "admin" && (
               <button
                 onClick={() => {
@@ -4623,22 +4602,6 @@ export default function POSBilling() {
             >
               <UserCheck className="w-5 h-5 shrink-0" />
               Attendance
-            </button>
-            <button
-              onClick={() => {
-                setActiveTab("work_allocation");
-                setCompletedBillData(null);
-                if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
-                window.scrollTo({ top: 0, behavior: "instant" });
-              }}
-              className={`w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer ${
-                activeTab === "work_allocation"
-                  ? "bg-white text-[#8A6A1E] shadow-md"
-                  : "text-white/90 hover:bg-white/20 hover:text-white"
-              }`}
-            >
-              <ClipboardList className="w-5 h-5 shrink-0" />
-              Work Allocation
             </button>
             {role === "admin" && (
               <button
@@ -9822,20 +9785,6 @@ export default function POSBilling() {
           </div>
         )}
 
-        {/* WORK ALLOCATION TAB */}
-        {activeTab === "work_allocation" && (
-          <div className="max-w-7xl mx-auto w-full pb-8">
-            <WorkAllocation role={role || "admin"} />
-          </div>
-        )}
-
-        {/* MEASUREMENTS TAB */}
-        {activeTab === "measurements" && (
-          <div className="max-w-7xl mx-auto w-full pb-8">
-            <Measurements canDelete={role === "admin"} />
-          </div>
-        )}
-
         {/* STORE SETTINGS TAB */}
         {role === "admin" && activeTab === "store_settings" && (
           <div className="max-w-7xl mx-auto w-full">
@@ -9973,10 +9922,6 @@ export default function POSBilling() {
           items={activeTab === "inventory" ? lowStockItems : []}
           sound={shopPrefs.alarmSound}
           onAcknowledge={() => setAlarmDismissed(true)}
-        />
-        <OverdueTaskAlarmModal
-          items={[]}
-          onAcknowledge={() => {}}
         />
 
         <AppFooter className="!pt-4" />
