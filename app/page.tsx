@@ -4,12 +4,12 @@ import AppFooter from "@/app/components/AppFooter";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#FFF7EE] text-[#111111] font-sans flex flex-col justify-between selection:bg-shop selection:text-white">
+    <div className="min-h-screen bg-white text-[#111111] font-sans flex flex-col justify-between selection:bg-[#A88426] selection:text-white">
       {/* Header */}
-      <header className="border-b border-shop/20 py-4 px-6 sm:px-12 flex justify-between items-center bg-white/95 backdrop-blur-md sticky top-0 z-40 shadow-xs">
+      <header className="border-b border-[#D4AF37]/20 py-4 px-6 sm:px-12 flex justify-between items-center bg-white/95 backdrop-blur-md sticky top-0 z-40 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#FDF1E6] ring-1 ring-[#B8893E]/40 shadow-xs">
-            <img src="/logo.png" alt={`${BRAND_EN} Logo`} className="w-full h-full object-contain p-1" />
+          <div className="w-12 h-12 rounded-xl overflow-hidden bg-black ring-1 ring-[#D4AF37]/50 shadow-xs">
+            <img src="/icon.png" alt={`${BRAND_EN} Logo`} className="w-full h-full object-cover" />
           </div>
           <div>
             <span className="text-sm sm:text-base font-black text-shop tracking-wider uppercase block">
@@ -24,10 +24,10 @@ export default function Home() {
 
       {/* Main Info */}
       <main className="flex-1 max-w-2xl mx-auto w-full px-6 flex flex-col justify-center items-center py-12">
-        <div className="bg-white border border-shop/20 rounded-3xl p-8 sm:p-12 shadow-xl w-full text-center relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-shop via-[#C9A063] to-shop" />
+        <div className="bg-white border border-[#D4AF37]/20 rounded-3xl p-8 sm:p-12 shadow-xl w-full text-center relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#A88426] via-[#D4AF37] to-[#A88426]" />
 
-          <span className="inline-block px-3.5 py-1 bg-shop/10 border border-shop/30 text-shop text-[11px] font-black rounded-full tracking-wider uppercase mb-6">
+          <span className="inline-block px-3.5 py-1 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-shop text-[11px] font-black rounded-full tracking-wider uppercase mb-6">
             Men&apos;s Wear
           </span>
 
@@ -41,7 +41,7 @@ export default function Home() {
             Proprietor: <span className="text-gray-900">{BRAND_OWNER_NAME}</span>
           </p>
 
-          <div className="space-y-6 text-left max-w-lg mx-auto text-sm font-semibold text-[#111111]/80 border-t border-shop/15 pt-8">
+          <div className="space-y-6 text-left max-w-lg mx-auto text-sm font-semibold text-[#111111]/80 border-t border-[#D4AF37]/15 pt-8">
             <div className="flex items-start gap-4">
               <Store className="w-5 h-5 text-shop shrink-0 mt-0.5" />
               <div>

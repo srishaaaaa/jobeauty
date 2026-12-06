@@ -66,7 +66,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="Jo's Makeover and Studio" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
-      <body className="min-h-full flex flex-col bg-[#FFF7EE] text-[#111111]">
+      <body className="min-h-full flex flex-col bg-white text-[#111111]">
         <div id="print-root" />
         {children}
         <PWAHandler />

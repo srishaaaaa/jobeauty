@@ -14,7 +14,7 @@ export interface ShopPrefs {
   lowStockAlarm: boolean
   /** Beep until the alarm is acknowledged. */
   alarmSound: boolean
-  /** Alert limit (units) for products that have no "Low Stock Alert" number of their own. 0 = they never alert. */
+  /** Alert limit (units) for products that have no "Low Stock Alert" number of their own. 0 = they alert only when out of stock. */
   defaultStockLimit: number
 }
 

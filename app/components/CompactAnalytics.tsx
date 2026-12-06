@@ -73,7 +73,7 @@ export default function CompactAnalytics({ analytics }: CompactAnalyticsProps) {
               <h3 className="text-base font-black text-[#111111]">Revenue Trend</h3>
               <p className="text-xs text-gray-500 mt-0.5">Completed revenue over time</p>
             </div>
-            <div className="inline-flex items-center gap-1 rounded-full bg-[#FFF7EE] border border-shop/20 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-shop">
+            <div className="inline-flex items-center gap-1 rounded-full bg-white border border-[#D4AF37]/20 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-shop">
               <Sparkles size={12} className="text-shop" /> Shop Analytics
             </div>
           </div>

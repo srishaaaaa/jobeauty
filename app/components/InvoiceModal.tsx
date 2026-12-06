@@ -97,12 +97,12 @@ export default function InvoiceModal({
     <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[400] flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-150">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden border border-neutral-300 transform scale-100 animate-in zoom-in-95 duration-150">
         {/* Header Bar — Streamlined Single-Action Layout */}
-        <div className="px-4 py-3 flex justify-between items-center bg-neutral-900 text-white border-b border-neutral-800 shrink-0">
+        <div className="px-4 py-3 flex justify-between items-center bg-gradient-to-br from-[#FBF3DE] via-white to-[#F6E7BF] text-black border-b border-[#D4AF37]/30 shrink-0">
           <div className="flex items-center gap-2 sm:gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-shop" />
-            <h3 className="font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 text-white">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#A88426]" />
+            <h3 className="font-black text-xs uppercase tracking-wider flex items-center gap-1.5 text-black">
               <span>Invoice Preview</span>
-              <span className="text-neutral-400 font-mono">#{orderId}</span>
+              <span className="text-[#8A6A1E] font-mono">#{orderId}</span>
             </h3>
           </div>
 
@@ -111,7 +111,7 @@ export default function InvoiceModal({
               type="button"
               onClick={handlePrint}
               disabled={!normalizedOrder}
-              className="flex items-center gap-1.5 text-xs font-bold text-white px-3 py-1.5 bg-shop hover:bg-[#1F1F1F] rounded-lg transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+              className="flex items-center gap-1.5 text-xs font-bold text-white px-3 py-1.5 bg-[#A88426] hover:bg-[#8A6A1E] rounded-lg transition-colors cursor-pointer shadow-xs disabled:opacity-50"
             >
               <Printer className="w-4 h-4" />
               <span>Print Invoice</span>
@@ -121,7 +121,7 @@ export default function InvoiceModal({
               href={`/invoice/${orderId}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-semibold text-neutral-300 hover:text-white px-2.5 py-1.5 bg-white/10 hover:bg-white/20 rounded-lg transition-colors flex items-center gap-1"
+              className="text-xs font-bold text-black px-2.5 py-1.5 bg-white border border-black/10 hover:bg-black/5 rounded-lg transition-colors flex items-center gap-1"
             >
               <span>Full Page</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -130,7 +130,7 @@ export default function InvoiceModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-7 h-7 flex items-center justify-center bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors cursor-pointer"
+              className="w-9 h-9 shrink-0 flex items-center justify-center rounded-xl border border-black/10 bg-white text-black hover:bg-[#A88426] hover:border-[#A88426] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -138,7 +138,7 @@ export default function InvoiceModal({
         </div>
 
         {/* Modal Content */}
-        <div className="flex-1 w-full bg-neutral-100 overflow-y-auto p-3 sm:p-6 flex flex-col items-center">
+        <div className="flex-1 w-full bg-[#FCFBF7] overflow-y-auto p-3 sm:p-6 flex flex-col items-center">
           {loading && (
             <div className="min-h-[300px] flex flex-col items-center justify-center gap-3">
               <Loader2 className="w-8 h-8 text-shop animate-spin" />
@@ -158,7 +158,7 @@ export default function InvoiceModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 text-white text-xs font-semibold rounded-lg hover:bg-neutral-800 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#A88426] text-white text-xs font-semibold rounded-lg hover:bg-[#8A6A1E] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
               </button>

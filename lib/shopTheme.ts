@@ -1,7 +1,7 @@
 /**
  * Preferred Colour Theme = selected CARD COLOUR + WHITE.
  *
- * Defaults to Jo's black (#0B0B0B) with golden accents.
+ * Defaults to Jo's black (#0B0B0B) with gold accents.
  * Driven by CSS variables holding raw RGB channels so Tailwind opacity modifiers keep working.
  */
 

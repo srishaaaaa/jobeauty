@@ -127,7 +127,7 @@ export default function UpiPaymentPanel({
   const ss = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="mt-2 space-y-3 rounded-xl border border-black/10 bg-[#FFF7EE]/60 p-4">
+    <div className="mt-2 space-y-3 rounded-xl border border-black/10 bg-white p-4">
       <p className="text-xs font-medium text-gray-600">Collect {money(amount)} by UPI, then complete the bill.</p>
 
       <div>
@@ -135,7 +135,7 @@ export default function UpiPaymentPanel({
         <select
           value={upiVia}
           onChange={e => onUpiViaChange(e.target.value as UpiVia)}
-          className="w-full cursor-pointer rounded-lg border border-black/15 bg-white px-3 py-2.5 text-sm font-semibold text-black outline-none focus:border-shop"
+          className="w-full cursor-pointer rounded-lg border border-black/15 bg-white px-3 py-2.5 text-sm font-semibold text-black outline-none focus:border-[#D4AF37]"
         >
           {UPI_VIA_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
         </select>

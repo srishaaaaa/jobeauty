@@ -50,7 +50,7 @@ body {
 
 /* Utility classes matching HM design tokens */
 .bg-bgMain {
-  background-color: rgb(var(--shop-tint-rgb, 255 247 238)) !important;
+  background-color: #FFFFFF !important;
 }
 .bg-cardBg {
   background-color: #FFFFFF !important;

@@ -376,8 +376,21 @@ export async function setAdvanceOrderStatus(id: string, status: AdvanceOrderStat
   return await dbStore.updateAdvanceOrderStatus(id, status);
 }
 
-export async function setAdvanceDeliveryDate(id: string, date: string): Promise<void> {
-  return await dbStore.updateAdvanceDeliveryDate(id, date);
+/** Changes the expected delivery date (YYYY-MM-DD) of an advance order. */
+export async function setAdvanceDeliveryDate(id: string, date: string): Promise<{ success: boolean; error?: string }> {
+  if (!isSupabaseConfigured) return { success: false, error: "Database not connected" };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { success: false, error: "Pick a valid date" };
+  const isUuidLike = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+  const q = supabase.from("advance_orders").update({ expected_delivery_date: date });
+  const { error } = await (isUuidLike ? q.or(`id.eq.${id},deposit_id.eq.${id}`) : q.eq("deposit_id", id));
+  if (error) return { success: false, error: error.message };
+  // Keep the mirrored row in orders in step (best effort; older databases may not have the column).
+  try {
+    await supabase.from("orders").update({ delivery_date: date }).eq("invoice_no", id);
+  } catch {
+    // ignore
+  }
+  return { success: true };
 }
 
 export async function cancelAdvanceOrder(id: string): Promise<void> {
