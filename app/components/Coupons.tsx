@@ -48,20 +48,20 @@ const buildMessage = (c: CouponItem, name?: string) => {
   const link = couponLink(c, name);
   const who = name && name.trim() ? name.trim() : '';
   const lines = [
-    `👑 *${BRAND_EN.toUpperCase()}* 👑`,
-    "_The Gentleman's Privilege_",
+    `✨ *${BRAND_EN.toUpperCase()}* ✨`,
+    '_Your Beauty Privilege_',
     '━━━━━━━━━━━━━━━',
     '',
     who ? `Dear *${who}*,` : 'Dear Valued Customer,',
     c.sent_only ? 'An exclusive privilege, reserved only for you.' : 'An exclusive privilege, curated for you.',
     '',
-    `🎩 *${c.percentage}% OFF*${c.min_order_value ? ` on purchases above ${inr(c.min_order_value)}` : ' on your next purchase'}`,
+    `💄 *${c.percentage}% OFF*${c.min_order_value ? ` on bills above ${inr(c.min_order_value)}` : ' on your next visit'}`,
     `🔑 Privilege Code: *${c.code}*`,
   ];
   if (c.expiry_date) lines.push(`⏳ Valid till *${fmtDate(c.expiry_date)}*`);
   if (c.sent_only) lines.push('🔒 Valid only for this mobile number');
   if (link) lines.push('', '✨ *View & download your coupon:*', link);
-  lines.push('', '━━━━━━━━━━━━━━━', 'Present this code at our billing counter to redeem.');
+  lines.push('', '━━━━━━━━━━━━━━━', 'Present this code at our studio counter to redeem.');
   if (BRAND_ADDRESS) lines.push('', `📍 ${BRAND_ADDRESS}`);
   if (BRAND_PHONE_DISPLAY) lines.push(`📞 ${BRAND_PHONE_DISPLAY}`);
   return lines.join('\n');
@@ -492,7 +492,7 @@ export default function Coupons() {
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className={labelCls}>Customer name (optional)</label>
-                  <input className={inputCls} placeholder="e.g. Arjun" value={sendName} onChange={e => setSendName(e.target.value)} />
+                  <input className={inputCls} placeholder="e.g. Priya" value={sendName} onChange={e => setSendName(e.target.value)} />
                 </div>
                 <div>
                   <label className={labelCls}>Mobile number *</label>
