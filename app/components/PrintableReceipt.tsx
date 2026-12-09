@@ -246,10 +246,8 @@ export default function PrintableReceipt({ order, paper, size }: PrintableReceip
         {/* Bill details */}
         {row(`Bill No: ${displayInvoiceId}`, "")}
         {row(`Date: ${date}`, time)}
-        <p className="break-words">
-          Name: {order.customer_name?.trim() || "Walk-in"}
-          {order.customer_phone ? ` · ${order.customer_phone}` : ""}
-        </p>
+        <p className="break-words">Name: {order.customer_name?.trim() || "Walk-in"}</p>
+        {order.customer_phone ? <p className="break-words">Phone: {order.customer_phone}</p> : null}
 
         {line}
         {/* Item table */}
