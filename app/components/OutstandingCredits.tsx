@@ -40,6 +40,8 @@ export interface OutstandingCreditsProps {
   onPrintInvoice?: (invoiceId: string) => void;
   onDeleteOrder?: (orderId: string) => void;
   onOrdersUpdated?: () => void;
+  /** Staff can view, print, remind and mark bills paid; only admins can export, delete or change due dates. */
+  isAdmin?: boolean;
 }
 
 type DatePreset = "today" | "week" | "month" | "year" | "all" | "custom";
@@ -100,6 +102,7 @@ export default function OutstandingCredits({
   onPrintInvoice,
   onDeleteOrder,
   onOrdersUpdated,
+  isAdmin = true,
 }: OutstandingCreditsProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<"outstanding" | "history">("outstanding");
@@ -510,13 +513,15 @@ export default function OutstandingCredits({
             </label>
           </div>
 
-          <button
-            type="button"
-            onClick={downloadCsv}
-            className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl border-2 border-[#A88426] bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-[#A88426] hover:bg-[#A88426]/10 transition-colors cursor-pointer"
-          >
-            <Download className="w-4 h-4" /> Export CSV
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={downloadCsv}
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl border-2 border-[#A88426] bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-[#A88426] hover:bg-[#A88426]/10 transition-colors cursor-pointer"
+            >
+              <Download className="w-4 h-4" /> Export CSV
+            </button>
+          )}
         </div>
       </div>
 
@@ -632,7 +637,8 @@ export default function OutstandingCredits({
                           <span className="text-[11px] font-bold text-gray-500">Due:</span>
                           <DateParts
                             value={order.credit_due_date || ""}
-                            disabled={savingDueDateId === order.id}
+                            disabled={!isAdmin || savingDueDateId === order.id}
+                            title={isAdmin ? undefined : "Only admin can change the due date"}
                             onChange={(v: string) => void handleDueDateChange(order, v)}
                             className={`px-2 py-0.5 rounded-md text-xs font-bold border cursor-pointer outline-none ${
                               isOverdue
@@ -745,7 +751,8 @@ export default function OutstandingCredits({
                             <div className="flex items-center gap-2">
                               <DateParts
                                 value={order.credit_due_date || ""}
-                                disabled={savingDueDateId === order.id}
+                                disabled={!isAdmin || savingDueDateId === order.id}
+                            title={isAdmin ? undefined : "Only admin can change the due date"}
                                 onChange={(v: string) => void handleDueDateChange(order, v)}
                                 className={`px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer outline-none transition-all ${
                                   isOverdue
