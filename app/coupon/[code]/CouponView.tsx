@@ -150,7 +150,11 @@ export default function CouponView({ shop, coupon, customerName }: { shop: Shop;
 
           {/* ── Offer side (ivory) ── */}
           <div className="relative min-w-0 flex-1 bg-gradient-to-br from-[#FFFDF7] via-[#FBF5E6] to-[#F3E7C6] p-2.5 md:p-3">
-            <div className="flex h-full flex-col rounded-2xl border border-[#C9A236]/60 px-4 py-5 text-center md:px-7 md:py-6">
+            <div className="relative flex h-full flex-col rounded-2xl border border-[#C9A236]/60 px-4 py-5 text-center md:px-7 md:py-6">
+              <span aria-hidden className="pointer-events-none absolute left-1/2 top-[3.2rem] h-44 w-44 -translate-x-1/2 rounded-full border border-[#C9A236]/30" />
+              {["left-2 top-2 border-l border-t", "right-2 top-2 border-r border-t", "bottom-2 left-2 border-b border-l", "bottom-2 right-2 border-b border-r"].map((c) => (
+                <span key={c} aria-hidden className={`pointer-events-none absolute h-3.5 w-3.5 border-[#C9A236] ${c}`} />
+              ))}
               <p className="text-[9px] font-semibold uppercase tracking-[0.45em] text-[#8A6A1E]">
                 {coupon.personal ? "A Personal Beauty Privilege" : "An Exclusive Beauty Privilege"}
               </p>
@@ -170,13 +174,13 @@ export default function CouponView({ shop, coupon, customerName }: { shop: Shop;
               <button
                 type="button"
                 onClick={copy}
-                className="group mt-4 flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-[#A07D24] bg-white/70 px-4 py-3 text-left transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B0B0B]"
+                className="group mt-4 flex w-full items-center justify-between gap-3 rounded-xl border border-[#D4AF37] bg-[#0B0B0B] px-4 py-3 text-left shadow-[inset_0_0_0_3px_#0B0B0B,inset_0_0_0_4px_rgba(212,175,55,0.35)] transition-colors hover:bg-[#17130B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B0B0B]"
               >
                 <span className="min-w-0">
-                  <span className="block text-[8.5px] font-semibold uppercase tracking-[0.35em] text-[#8A6A1E]">Privilege Code</span>
-                  <span className="mt-0.5 block break-all font-mono text-[21px] font-bold tracking-[0.2em] text-[#0B0B0B]">{coupon.code}</span>
+                  <span className="block text-[8.5px] font-semibold uppercase tracking-[0.35em] text-[#D4AF37]">Privilege Code</span>
+                  <span className="mt-0.5 block break-all font-mono text-[21px] font-bold tracking-[0.2em] text-[#F6E3B4]">{coupon.code}</span>
                 </span>
-                <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#0B0B0B] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F6E3B4]">
+                <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-b from-[#F6E3B4] to-[#C9A236] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0B0B0B]">
                   {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? "Copied" : "Copy"}
                 </span>
               </button>
