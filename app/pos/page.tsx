@@ -1161,39 +1161,6 @@ export default function POSBilling() {
     setItems(items.filter((item) => item.id !== id));
   };
 
-  // Catalog popover: several products can be ticked, then added to the bill in one go.
-  const [catalogPicks, setCatalogPicks] = useState<string[]>([]);
-  const toggleCatalogPick = (id: string) =>
-    setCatalogPicks((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-
-  // One bill line per ticked product. Empty rows are filled first (starting with the one the
-  // catalog was opened from); a product already on the bill just gets one more quantity.
-  const addCatalogPicks = (rowId: string) => {
-    const picked = catalogPicks
-      .map((id) => billingCatalog.find((c) => c.id === id))
-      .filter((c): c is NonNullable<typeof c> => !!c);
-    setItems((prev) => {
-      let next = [...prev];
-      const isEmpty = (i: OrderItem) => !i.name.trim() && !Number(i.price);
-      for (const c of picked) {
-        const pid = c.productId || c.id;
-        const existing = next.findIndex((i) => i.product_id === pid && i.name === c.name);
-        if (existing >= 0) {
-          next = next.map((i, idx) => (idx === existing ? { ...i, qty: (Number(i.qty) || 0) + 1 } : i));
-          continue;
-        }
-        const line = { name: c.name, desc: c.desc || "", price: c.price ?? 0, qty: 1, product_id: pid };
-        const own = next.findIndex((i) => i.id === rowId && isEmpty(i));
-        const slot = own >= 0 ? own : next.findIndex(isEmpty);
-        if (slot >= 0) next = next.map((i, idx) => (idx === slot ? { ...i, ...line } : i));
-        else next.push({ id: Math.random().toString(), ...line });
-      }
-      return next;
-    });
-    setCatalogPicks([]);
-    setActiveCatalogRowId(null);
-  };
-
   const updateItem = (id: string, field: keyof OrderItem, value: any) => {
     setItems((prev) =>
       prev.map((item) => (item.id === id ? { ...item, [field]: value } : item)),
@@ -3884,7 +3851,7 @@ export default function POSBilling() {
       alert("No advance orders to export for the current filters.");
       return;
     }
-    const headers = ["Deposit ID", "Date", "Customer", "Phone", "Total", "Paid", "Balance", "Due Date", "Status", "Items"];
+    const headers = ["Deposit ID", "Date", "Customer", "Phone", "Total", "Paid", "Balance", "Delivery", "Status", "Items"];
     const rows = filteredAdvanceOrders.map((a) => {
       const t = calculateOrderTotals({ ...a, status: a.status === "COMPLETED" ? "PENDING" : a.status, credit_status: undefined } as any);
       return [
@@ -3916,7 +3883,7 @@ export default function POSBilling() {
     setAdvanceOrders((prev) => prev.map((x) => (x.id === a.id ? { ...x, delivery_date: date } : x)));
     const res = await setAdvanceDeliveryDate(a.id, date);
     if (!res.success) {
-      alert(res.error || "Could not change the due date.");
+      alert(res.error || "Could not change the delivery date.");
       void fetchData();
     }
   };
@@ -5252,7 +5219,6 @@ export default function POSBilling() {
                                       : item.id,
                                   );
                                   setCatalogSearch("");
-                                  setCatalogPicks([]);
                                 }}
                                 className="flex items-center justify-center gap-1.5 border border-[#D4AF37]/30 bg-[#D4AF37]/5 text-shop hover:bg-[#D4AF37]/10 px-3 py-2 rounded-lg text-[10px] font-bold transition-colors uppercase tracking-wider shrink-0 cursor-pointer w-full sm:w-auto"
                               >
@@ -5320,17 +5286,36 @@ export default function POSBilling() {
                                               className="w-full flex items-center border-b border-transparent last:border-0 hover:bg-[#FFFFFF] transition-colors"
                                             >
                                               <button
-                                                type="button"
-                                                role="checkbox"
-                                                aria-checked={catalogPicks.includes(catItem.id)}
-                                                className={`relative flex-1 text-left pl-12 pr-4 py-2.5 flex flex-col cursor-pointer ${catalogPicks.includes(catItem.id) ? "bg-[#D4AF37]/10" : ""}`}
-                                                onClick={() => toggleCatalogPick(catItem.id)}
+                                                className="flex-1 text-left px-4 py-2.5 flex flex-col cursor-pointer"
+                                                onClick={() => {
+                                                  updateItem(
+                                                    item.id,
+                                                    "name",
+                                                    catItem.name,
+                                                  );
+                                                  updateItem(
+                                                    item.id,
+                                                    "desc",
+                                                    catItem.desc || "",
+                                                  );
+                                                  updateItem(
+                                                    item.id,
+                                                    "product_id",
+                                                    catItem.productId ||
+                                                      catItem.id,
+                                                  );
+                                                  if (
+                                                    catItem.price !== undefined
+                                                  ) {
+                                                    updateItem(
+                                                      item.id,
+                                                      "price",
+                                                      catItem.price,
+                                                    );
+                                                  }
+                                                  setActiveCatalogRowId(null);
+                                                }}
                                               >
-                                                <span
-                                                  className={`absolute left-4 top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border text-[11px] font-black leading-none ${catalogPicks.includes(catItem.id) ? "border-shop bg-shop text-white" : "border-black/30 bg-white text-transparent"}`}
-                                                >
-                                                  ✓
-                                                </span>
                                                 <div className="flex justify-between items-center w-full">
                                                   <span className="text-xs font-bold text-[#000000]">
                                                     {catItem.name}
@@ -5411,27 +5396,6 @@ export default function POSBilling() {
                                         </div>
                                       );
                                     })()}
-                                  </div>
-                                  <div className="flex items-center gap-2 border-t border-black/10 bg-white p-2">
-                                    {catalogPicks.length > 0 && (
-                                      <button
-                                        type="button"
-                                        onClick={() => setCatalogPicks([])}
-                                        className="px-3 py-2 rounded-md text-[10px] font-bold uppercase tracking-wider text-black/60 hover:text-black cursor-pointer"
-                                      >
-                                        Clear
-                                      </button>
-                                    )}
-                                    <button
-                                      type="button"
-                                      disabled={catalogPicks.length === 0}
-                                      onClick={() => addCatalogPicks(item.id)}
-                                      className="flex-1 rounded-md bg-shop py-2 text-[10px] font-black uppercase tracking-wider text-white disabled:cursor-not-allowed disabled:bg-gray-300 cursor-pointer"
-                                    >
-                                      {catalogPicks.length === 0
-                                        ? "Tick products to add"
-                                        : `Add ${catalogPicks.length} product${catalogPicks.length === 1 ? "" : "s"}`}
-                                    </button>
                                   </div>
                                 </div>
                               )}
@@ -6142,7 +6106,7 @@ export default function POSBilling() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-[#000000] uppercase tracking-wider mb-1.5">Due Date</label>
+                  <label className="block text-[10px] font-bold text-[#000000] uppercase tracking-wider mb-1.5">Expected Delivery Date</label>
                   <DateParts
                     value={advDeliveryDate}
                     onChange={(v: string) => setAdvDeliveryDate(v)}
@@ -6460,7 +6424,7 @@ export default function POSBilling() {
                   </div>
 
                   {selectedAdvance.delivery_date && (
-                    <p className="text-[11px] font-bold text-[#7C5A52]"><Calendar className="w-3 h-3 inline mr-1" />Due Date: {new Date(selectedAdvance.delivery_date).toLocaleDateString()}</p>
+                    <p className="text-[11px] font-bold text-[#7C5A52]"><Calendar className="w-3 h-3 inline mr-1" />Delivery: {new Date(selectedAdvance.delivery_date).toLocaleDateString()}</p>
                   )}
                   {selectedAdvance.notes && (
                     <div className="bg-[#FEF9C3] border border-[#EAB308]/30 rounded-lg p-2.5 text-[11px] text-[#78350F]">
@@ -6611,14 +6575,14 @@ export default function POSBilling() {
             </div>
 
             {/* Table */}
-            <div className="bg-white border border-black/10 rounded-2xl overflow-x-auto shadow-sm">
-              <div className="grid min-w-[1120px] grid-cols-[1.2fr_1fr_1.1fr_1fr_1fr_1fr_minmax(270px,1.9fr)] gap-3 px-4 py-4 border-b border-black/10 text-[11px] font-black uppercase tracking-wider text-black">
+            <div className="bg-white border border-black/10 rounded-2xl overflow-hidden shadow-sm">
+              <div className="hidden lg:grid grid-cols-[1.2fr_1fr_1.1fr_1fr_1fr_1fr_1.9fr] gap-3 px-4 py-4 border-b border-black/10 text-[11px] font-black uppercase tracking-wider text-black">
                 <span>Deposit ID</span>
                 <span>Date &amp; Time</span>
                 <span>Customer Name</span>
                 <span>Mobile Number</span>
                 <span>Total Due</span>
-                <span>Due Date</span>
+                <span>Delivery</span>
                 <span className="text-right">Status</span>
               </div>
               {filteredAdvanceOrders.length === 0 ? (
@@ -6634,7 +6598,7 @@ export default function POSBilling() {
                     a.status === "COMPLETED" ? "bg-[#DCFCE7] text-[#166534] border-[#16A34A]/40" :
                     "bg-[#F4F4F5] text-[#52525B] border-black/10";
                   return (
-                    <div key={a.id} className="grid min-w-[1120px] grid-cols-[1.2fr_1fr_1.1fr_1fr_1fr_1fr_minmax(270px,1.9fr)] gap-3 px-4 py-4 border-b border-black/5 items-center text-xs hover:bg-[#FAFAF7]">
+                    <div key={a.id} className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr_1.1fr_1fr_1fr_1fr_1.9fr] gap-3 px-4 py-4 border-b border-black/5 items-center text-xs hover:bg-[#FAFAF7]">
                       <div className="font-medium text-black break-all">{a.id}</div>
                       <div>
                         <p className="font-black text-black">{created.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</p>
@@ -6651,11 +6615,11 @@ export default function POSBilling() {
                         <DateParts
                           value={a.delivery_date ? String(a.delivery_date).slice(0, 10) : ""}
                           onChange={(v: string) => changeAdvanceDeliveryDate(a, v)}
-                          title="Due date"
+                          title="Expected delivery date"
                           className="w-full max-w-[150px] bg-white border border-black/10 rounded-xl px-2.5 py-2 text-[11px] font-bold text-[#A88426] focus:outline-none focus:border-shop cursor-pointer"
                         />
                       </div>
-                      <div className="flex flex-col items-end gap-2">
+                      <div className="flex flex-col items-start lg:items-end gap-2">
                         <div className="flex items-center gap-2">
                           {a.status === "COMPLETED" && a.finalized_order_id && (
                             <span className="text-[9px] font-mono font-bold text-black/50">{a.finalized_order_id.replace(/^#/, "")}</span>
@@ -6700,7 +6664,7 @@ export default function POSBilling() {
                             <option value="CANCELLED">Cancelled</option>
                           </select>
                         </div>
-                        <div className="flex items-center gap-1.5 flex-nowrap justify-end">
+                        <div className="flex items-center gap-1.5 flex-wrap lg:justify-end">
                         <button onClick={() => {
                           // Paid/Balance stay static: ignore the COMPLETED auto-settle override
                          const rowTotals = calculateOrderTotals({ ...a, status: a.status === "COMPLETED" ? "PENDING" : a.status, credit_status: undefined } as any);
@@ -6929,7 +6893,7 @@ export default function POSBilling() {
 
                   return (
                     <div className="bg-white border border-black/10 rounded-2xl shadow-sm overflow-x-auto">
-                      <table className="w-full text-left border-collapse whitespace-nowrap">
+                      <table className="w-full text-left border-collapse">
                         <thead>
                           <tr className="bg-[#FFFFFF] border-b border-black/10 select-none">
                             <th className="px-4 py-4 text-[11px] font-black text-black uppercase tracking-wider">
@@ -7009,7 +6973,7 @@ export default function POSBilling() {
                               <td className="p-4 text-right">
                                 <div className="flex flex-row items-center justify-end gap-1.5">
                                   <span
-                                    className={`px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider inline-block mr-1 ${
+                                    className={`px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider hidden lg:inline-block mr-1 ${
                                       String(order.status || "").toUpperCase() === "COMPLETED"
                                         ? "bg-[#10B981]/10 text-[#10B981]"
                                         : String(order.status || "").toUpperCase() === "PENDING"
